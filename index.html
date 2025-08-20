@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello World - GitHub Codespaces</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 90%;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #fff, #f0f0f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .button {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin: 10px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(238, 90, 82, 0.4);
+        }
+
+        .info {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .github-link {
+            background: linear-gradient(45deg, #24292e, #586069);
+        }
+
+        .github-link:hover {
+            box-shadow: 0 10px 25px rgba(36, 41, 46, 0.4);
+        }
+
+        #counter {
+            font-size: 2em;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌍 Hello World!</h1>
+        <p>Welkom bij mijn eerste GitHub Codespaces applicatie</p>
+        
+        <div id="counter">Klik teller: 0</div>
+        
+        <button class="button" onclick="klikTeller()">Klik mij!</button>
+        <button class="button" onclick="resetTeller()">Reset</button>
+        <br>
+        <a href="#" class="button github-link" onclick="toonInfo()">📊 App Info</a>
+        
+        <div class="info">
+            <strong>🚀 Gemaakt met GitHub Codespaces</strong><br>
+            Volledig cloud-based development - geen installaties nodig!<br>
+            <span id="timestamp"></span>
+        </div>
+
+        <div id="app-info" style="display: none; margin-top: 20px; padding: 15px; background: rgba(0,0,0,0.2); border-radius: 10px;">
+            <h3>📋 Applicatie Details</h3>
+            <p><strong>Platform:</strong> GitHub Codespaces</p>
+            <p><strong>Technologie:</strong> HTML, CSS, JavaScript</p>
+            <p><strong>Status:</strong> ✅ Actief</p>
+            <p><strong>Laatste update:</strong> <span id="last-update"></span></p>
+        </div>
+    </div>
+
+    <script>
+        let klikken = 0;
+
+        function klikTeller() {
+            klikken++;
+            document.getElementById('counter').textContent = `Klik teller: ${klikken}`;
+            
+            // Leuke animatie
+            const counter = document.getElementById('counter');
+            counter.style.transform = 'scale(1.2)';
+            counter.style.color = '#ff6b6b';
+            
+            setTimeout(() => {
+                counter.style.transform = 'scale(1)';
+                counter.style.color = 'white';
+            }, 200);
+        }
+
+        function resetTeller() {
+            klikken = 0;
+            document.getElementById('counter').textContent = `Klik teller: ${klikken}`;
+        }
+
+        function toonInfo() {
+            const info = document.getElementById('app-info');
+            info.style.display = info.style.display === 'none' ? 'block' : 'none';
+        }
+
+        // Toon huidige tijd
+        function updateTijd() {
+            const nu = new Date();
+            document.getElementById('timestamp').textContent = 
+                `Geladen op: ${nu.toLocaleDateString('nl-NL')} om ${nu.toLocaleTimeString('nl-NL')}`;
+            document.getElementById('last-update').textContent = 
+                nu.toLocaleDateString('nl-NL') + ' ' + nu.toLocaleTimeString('nl-NL');
+        }
+
+        // Update tijd bij laden
+        updateTijd();
+        
+        console.log('🎉 Hello World app succesvol geladen!');
+        console.log('Gemaakt met GitHub Codespaces');
+    </script>
+</body>
+</html>
